@@ -45,7 +45,7 @@ body {
 }
 
 .topbar-inner {
-  max-width: 1200px;
+  max-width: 1240px;
   margin: 0 auto;
   padding: 12px 16px;
   display: flex;
@@ -117,7 +117,7 @@ body {
 }
 
 .mode-nav-inner {
-  max-width: 1200px;
+  max-width: 1240px;
   margin: 0 auto;
   padding: 8px 16px;
   display: flex;
@@ -158,7 +158,7 @@ body {
 
 /* ==================== LAYOUT ==================== */
 .container {
-  max-width: 1200px;
+  max-width: 1240px;
   margin: 0 auto;
   padding: 18px 16px 60px;
 }
@@ -251,7 +251,6 @@ body {
   overflow: hidden;
 }
 
-/* Upload empty state */
 .upload-zone {
   padding: 36px 24px 28px;
   text-align: center;
@@ -301,7 +300,6 @@ body {
   border-radius: 999px;
 }
 
-/* Camera view */
 .camera-view {
   padding: 14px;
 }
@@ -362,8 +360,8 @@ body {
 .canvas-toolbar {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  padding: 10px 12px;
+  gap: 5px;
+  padding: 9px 10px;
   background: #1c1917;
   border-bottom: 1px solid #2e2926;
 }
@@ -372,9 +370,9 @@ body {
   border: 1px solid #3c3632;
   background: #292524;
   color: #e7e5e4;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 500;
-  padding: 5px 10px;
+  padding: 5px 9px;
   border-radius: 999px;
   cursor: pointer;
   user-select: none;
@@ -393,6 +391,10 @@ body {
   aspect-ratio: 3 / 4;
   background: #181513;
   touch-action: none;
+}
+
+.canvas-frame.erasing {
+  cursor: crosshair;
 }
 
 #studioCanvas {
@@ -419,13 +421,30 @@ body {
   bottom: 10px;
   left: 10px;
   right: 10px;
-  background: rgba(28, 25, 23, 0.88);
+  background: rgba(28, 25, 23, 0.90);
   color: #f5ebe0;
   font-size: 12px;
   padding: 8px 12px;
   border-radius: 10px;
   border: 1px solid rgba(212, 163, 115, 0.45);
   text-align: center;
+}
+
+.eraser-mini-actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.mini-dark-btn {
+  border: 1px solid rgba(232, 198, 152, 0.5);
+  background: rgba(255, 255, 255, 0.1);
+  color: #faf7f2;
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  cursor: pointer;
 }
 
 /* Try-On Controls */
@@ -440,13 +459,20 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  margin-bottom: 10px;
+}
+
+.tryon-header-btns {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
 }
 
 .tryon-label {
   display: inline-block;
   font-size: 11px;
   font-weight: 700;
-  text-transform: uppercase;
   color: var(--accent-dark);
   background: var(--accent-soft);
   padding: 2px 7px;
@@ -455,12 +481,12 @@ body {
 }
 
 .tryon-header strong {
-  font-size: 14px;
+  font-size: 13.5px;
 }
 
 .tryon-controls {
-  margin-top: 12px;
-  padding-top: 12px;
+  margin-top: 10px;
+  padding-top: 10px;
   border-top: 1px dashed var(--border);
 }
 
@@ -468,8 +494,7 @@ body {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 12px;
+  gap: 6px;
 }
 
 .mini-label {
@@ -479,13 +504,13 @@ body {
 
 .swatch-list {
   display: flex;
-  gap: 7px;
+  gap: 6px;
   flex-wrap: wrap;
 }
 
 .swatch-btn {
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
   border: 2px solid transparent;
   cursor: pointer;
@@ -495,12 +520,12 @@ body {
 
 .swatch-btn.active {
   border-color: var(--accent);
-  transform: scale(1.16);
+  transform: scale(1.18);
 }
 
 .color-note {
   width: 100%;
-  font-size: 12px;
+  font-size: 11.5px;
   color: var(--ink-subtle);
 }
 
@@ -530,6 +555,151 @@ body {
   justify-content: space-between;
   gap: 8px;
   padding-top: 4px;
+}
+
+/* ==================== NEW: ALL-STYLE GALLERY WORKSHOP ==================== */
+.gallery-workshop-card {
+  padding: 18px 20px;
+  margin-bottom: 20px;
+}
+
+.workshop-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.workshop-head h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.workshop-tabs {
+  display: inline-flex;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 3px;
+}
+
+.workshop-tab {
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.workshop-tab.active {
+  background: var(--ink);
+  color: #faf7f2;
+}
+
+.workshop-pane {
+  display: none;
+}
+
+.workshop-pane.active {
+  display: block;
+}
+
+.cat-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.hair-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  max-height: 360px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.gallery-tile {
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+  border-radius: 14px;
+  padding: 8px 6px 9px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  transition: all 0.16s ease;
+}
+
+.gallery-tile:hover {
+  border-color: #d6bc9f;
+  transform: translateY(-1px);
+}
+
+.gallery-tile.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 4px 12px rgba(184, 134, 91, 0.2);
+}
+
+.hair-thumb-svg {
+  width: 64px;
+  height: 74px;
+  display: block;
+}
+
+.gallery-tile-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.gallery-tile-tag {
+  font-size: 10.5px;
+  color: var(--ink-subtle);
+}
+
+.workshop-tip {
+  margin: 12px 0 0;
+  font-size: 12px;
+  color: var(--ink-muted);
+  background: var(--surface-soft);
+  padding: 8px 12px;
+  border-radius: 10px;
+}
+
+/* Mix & Match pane */
+.mix-block {
+  margin-bottom: 14px;
+}
+
+.mix-block > label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 7px;
+}
+
+.mix-sliders {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.mix-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 /* ==================== DIAGNOSIS CARD ==================== */
@@ -720,7 +890,7 @@ body {
 
 .rec-header h2 {
   margin: 0;
-  font-size: 20px;
+  font-size: 19px;
 }
 
 .rec-sub {
@@ -975,14 +1145,10 @@ body {
   margin-top: 3px;
 }
 
-.quiz-actions {
-  padding-top: 6px;
-}
-
 /* ==================== AI MODE ==================== */
 .ai-layout {
   display: grid;
-  grid-template-columns: 440px 1fr;
+  grid-template-columns: 460px 1fr;
   gap: 20px;
   align-items: start;
 }
@@ -1008,7 +1174,7 @@ body {
   border: 1px solid var(--border);
   border-radius: 14px;
   padding: 14px;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .api-key-label-row {
@@ -1057,6 +1223,84 @@ body {
   font-size: 13px;
   font-weight: 600;
   margin-bottom: 6px;
+}
+
+.ai-submode-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.ai-submode-btn {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink-muted);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 8px 6px;
+  border-radius: 11px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.ai-submode-btn.active {
+  background: var(--ink);
+  color: #faf7f2;
+  border-color: var(--ink);
+}
+
+.ai-sub-pane {
+  display: none;
+}
+
+.ai-sub-pane.active {
+  display: block;
+}
+
+.batch-head-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.batch-head-row label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.batch-check-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  max-height: 190px;
+  overflow-y: auto;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+.batch-check-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  padding: 5px 8px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.batch-check-item:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 600;
+}
+
+.batch-check-item input {
+  accent-color: var(--accent);
 }
 
 .ai-photo-status {
@@ -1117,7 +1361,7 @@ body {
 
 .ai-empty-result,
 .ai-loading-result {
-  min-height: 380px;
+  min-height: 360px;
   border: 1px dashed var(--border);
   border-radius: 16px;
   background: var(--bg);
@@ -1134,6 +1378,55 @@ body {
 .empty-sparkle {
   font-size: 32px;
   color: var(--accent);
+}
+
+/* 2x2 Batch Grid */
+.ai-batch-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.batch-card {
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--bg);
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.batch-card.active {
+  border-color: var(--accent);
+}
+
+.batch-card-img-wrap {
+  aspect-ratio: 3 / 4;
+  background: #181513;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #e7e5e4;
+  font-size: 12px;
+  padding: 12px;
+  text-align: center;
+}
+
+.batch-card-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.batch-card-caption {
+  padding: 7px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .compare-stage {
@@ -1346,7 +1639,7 @@ body {
 }
 
 /* ==================== RESPONSIVE ==================== */
-@media (max-width: 960px) {
+@media (max-width: 980px) {
   .profile-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -1356,6 +1649,9 @@ body {
   }
   .studio-left {
     position: static;
+  }
+  .hair-gallery-grid {
+    grid-template-columns: repeat(3, 1fr);
   }
   .avoid-grid,
   .quiz-options {
@@ -1370,11 +1666,14 @@ body {
   .brand-sub {
     display: none;
   }
-  .profile-grid {
+  .profile-grid,
+  .metric-cards,
+  .mix-sliders,
+  .batch-check-grid {
     grid-template-columns: 1fr;
   }
-  .metric-cards {
-    grid-template-columns: 1fr;
+  .hair-gallery-grid {
+    grid-template-columns: repeat(3, 1fr);
   }
   .diagnosis-header {
     flex-direction: column;

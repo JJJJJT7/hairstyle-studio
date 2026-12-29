@@ -1,4 +1,4 @@
-// Curated face shape encyclopedia, flattering hair colors, and 20 salon-grade hairstyles (10 female + 10 male)
+// Expanded curated face shape encyclopedia, 12 hair colors, 32 salon hairstyles (16 female + 16 male), and Mix & Match options
 
 export const FACE_SHAPES = {
   oval: {
@@ -112,20 +112,58 @@ export const FACE_SHAPES = {
 };
 
 export const HAIR_COLORS = [
-  { id: 'natural-black', name: '自然黑', en: 'natural glossy jet black', hex: '#1e1c1c', highlight: '#4a4545', note: '原生高级，百搭不挑肤色' },
-  { id: 'dark-tea', name: '黑茶色', en: 'soft dark tea espresso brown', hex: '#2c221d', highlight: '#5d493e', note: '室内近黑、阳光下泛柔茶光，最显白稳妥' },
-  { id: 'cold-brown', name: '冷茶棕', en: 'cool ash tea brown', hex: '#46382f', highlight: '#7a6558', note: '去黄提亮，高级清冷感' },
-  { id: 'hazel-ash', name: '榛果灰棕', en: 'smoky hazelnut ash brown', hex: '#5b4b3f', highlight: '#947e6d', note: '韩系温柔氛围，凸显层次纹理' },
-  { id: 'honey-brown', name: '暖蜜糖棕', en: 'warm honey chestnut brown', hex: '#6c4930', highlight: '#a97952', note: '元气柔和，适合暖皮与微卷造型' },
-  { id: 'burgundy', name: '勃艮第红棕', en: 'subtle burgundy wine brown', hex: '#4a2328', highlight: '#824049', note: '白皮惊艳，复古显气色' },
-  { id: 'blue-black', name: '雾霾蓝黑', en: 'misty midnight blue-black', hex: '#1d2430', highlight: '#3f5069', note: '低调冷酷，阳光下泛冷蓝光泽' }
+  { id: 'natural-black', name: '自然黑', en: 'natural glossy jet black', hex: '#1d1b1b', highlight: '#4b4646', note: '原生高级，百搭不挑肤色' },
+  { id: 'dark-tea', name: '黑茶色', en: 'soft dark tea espresso brown', hex: '#2c221d', highlight: '#5e4a3e', note: '室内近黑、阳光泛茶光，最显白稳妥' },
+  { id: 'cold-brown', name: '冷茶棕', en: 'cool ash tea brown', hex: '#46382f', highlight: '#7d6759', note: '去黄提亮，高级清冷感' },
+  { id: 'hazel-ash', name: '榛果灰棕', en: 'smoky hazelnut ash brown', hex: '#5c4b3f', highlight: '#98816f', note: '韩系温柔氛围，凸显层次纹理' },
+  { id: 'honey-brown', name: '暖蜜糖棕', en: 'warm honey chestnut brown', hex: '#6e492e', highlight: '#b07e54', note: '元气柔和，适合暖皮与微卷造型' },
+  { id: 'caramel-orange', name: '焦糖脏橘', en: 'warm burnt caramel auburn copper', hex: '#8b4524', highlight: '#cc7a4c', note: '阳光显白，春夏氛围拉满' },
+  { id: 'burgundy', name: '勃艮第红棕', en: 'subtle burgundy wine brown', hex: '#4c2229', highlight: '#8a424d', note: '白皮惊艳，复古显气色' },
+  { id: 'blue-black', name: '雾霾蓝黑', en: 'misty midnight blue-black', hex: '#1b2433', highlight: '#425673', note: '低调冷酷，阳光下泛冷蓝光泽' },
+  { id: 'ash-blonde', name: '亚麻奶茶金', en: 'soft creamy ash milk-tea blonde', hex: '#8f7b62', highlight: '#cab79c', note: '混血时髦感，显轻盈不沉闷' },
+  { id: 'sakura-pink', name: '雾感樱花粉棕', en: 'muted dusty rose sakura pink-brown', hex: '#7c4c57', highlight: '#ba838f', note: '甜酷出片，减龄有辨识度' },
+  { id: 'violet-ash', name: '冷雾莓果紫', en: 'smoky muted plum violet ash', hex: '#3d2a42', highlight: '#74567d', note: '去黄显白，低调暗夜高级感' },
+  { id: 'silver-ash', name: '冷雾银灰', en: 'cool metallic silver ash gray', hex: '#666b73', highlight: '#a9b0ba', note: '赛博潮感，个性十足' }
+];
+
+export const GALLERY_CATEGORIES = [
+  { id: 'all', label: '全部发型' },
+  { id: 'short', label: '清爽短发' },
+  { id: 'medium', label: '中长修饰' },
+  { id: 'long', label: '长发/狼尾' },
+  { id: 'curly', label: '卷发纹理' },
+  { id: 'updo', label: '扎发/个性' }
+];
+
+export const MIX_BANGS_OPTIONS = [
+  { id: 'none', label: '无刘海露额' },
+  { id: 'curtain', label: '法式八字' },
+  { id: 'air', label: '空气刘海' },
+  { id: 'blunt', label: '漫画齐刘海' },
+  { id: 'side-sweep', label: '气质大偏分' },
+  { id: 'm-split', label: '微分碎盖' },
+  { id: 'm-comma', label: '三七逗号' },
+  { id: 'm-spiky', label: '清爽前刺' },
+  { id: 'm-slick', label: '复古背头' },
+  { id: 'm-curly', label: '泰迪微卷帘' }
+];
+
+export const MIX_SILHOUETTE_OPTIONS = [
+  { id: 'buzz', label: '渐变寸头', crown: 0.08, sideWidth: 0.03, lengthFactor: -0.06 },
+  { id: 'short-m', label: '清爽男短', crown: 0.22, sideWidth: 0.11, lengthFactor: 0.04 },
+  { id: 'short-f', label: '挂耳/精灵短发', crown: 0.23, sideWidth: 0.16, lengthFactor: 0.18 },
+  { id: 'bob', label: '齐下巴波波', crown: 0.21, sideWidth: 0.22, lengthFactor: 0.34 },
+  { id: 'medium', label: '锁骨中长发', crown: 0.24, sideWidth: 0.24, lengthFactor: 0.58 },
+  { id: 'long', label: '披肩大长发', crown: 0.24, sideWidth: 0.27, lengthFactor: 0.92 },
+  { id: 'updo', label: '高马尾/丸子扎发', crown: 0.26, sideWidth: 0.12, lengthFactor: 0.22 }
 ];
 
 export const HAIRSTYLES = [
-  // ===================== FEMALE HAIRSTYLES (10) =====================
+  // ===================== FEMALE HAIRSTYLES (16) =====================
   {
     id: 'f-clavicle',
     gender: 'female',
+    galleryCat: 'medium',
     name: '法式八字刘海锁骨发',
     subtitle: '气质显瘦天花板 · 通勤日常通杀',
     tags: ['修饰颧骨下颌', '显脸小', '好打理'],
@@ -145,6 +183,7 @@ export const HAIRSTYLES = [
   {
     id: 'f-feather',
     gender: 'female',
+    galleryCat: 'long',
     name: '轻盈羽毛高层次中长发',
     subtitle: '自带氛围感 · 发量多/方圆脸救星',
     tags: ['轻盈不压个', '修饰下颌线', '韩系高级'],
@@ -164,6 +203,7 @@ export const HAIRSTYLES = [
   {
     id: 'f-waves',
     gender: 'female',
+    galleryCat: 'curly',
     name: '慵懒木马大波浪长发',
     subtitle: '温柔氛围拉满 · 骨相柔化利器',
     tags: ['强柔化方脸', '增发量', '显贵气'],
@@ -183,6 +223,7 @@ export const HAIRSTYLES = [
   {
     id: 'f-airbob',
     gender: 'female',
+    galleryCat: 'short',
     name: '减龄空气刘海软内扣波波',
     subtitle: '清甜少女感 · 长脸与高额头首选',
     tags: ['缩短脸长', '遮高额头', '减龄显嫩'],
@@ -202,6 +243,7 @@ export const HAIRSTYLES = [
   {
     id: 'f-ear-short',
     gender: 'female',
+    galleryCat: 'short',
     name: '高层次挂耳初恋短发',
     subtitle: '清爽利落显脖长 · 精致御姐/少年感',
     tags: ['高颅顶', '极易打理', '显颈部线条'],
@@ -221,6 +263,7 @@ export const HAIRSTYLES = [
   {
     id: 'f-bob-cut',
     gender: 'female',
+    galleryCat: 'short',
     name: '高级感微层次一刀切',
     subtitle: '飒爽摩登 · 鹅蛋脸/小长脸气质王',
     tags: ['高级冷感', '极简时尚', '细软发友好'],
@@ -238,8 +281,49 @@ export const HAIRSTYLES = [
     render: { category: 'bob', crown: 0.18, sideWidth: 0.19, lengthFactor: 0.36, bangs: 'side-sweep', wave: 0.05, volume: 0.58 }
   },
   {
+    id: 'f-french-bob',
+    gender: 'female',
+    galleryCat: 'short',
+    name: '复古法式微卷短发',
+    subtitle: '慵懒巴黎电影感 · 显发量又灵动',
+    tags: ['法式慵懒', '显发量', '不挑穿搭'],
+    bestShapes: ['oval', 'oblong', 'heart', 'diamond'],
+    goodShapes: ['square'],
+    avoidShapes: ['round'],
+    hairTypes: ['fine', 'normal', 'wavy'],
+    volumeSuit: ['low', 'medium'],
+    maintenance: ['moderate'],
+    foreheadSuit: ['high', 'normal'],
+    whyItWorks: '微凌乱的法式碎卷与眉上或轻法式刘海形成灵动空气感，既能缩短长脸比例，又能让细软少发显得蓬松复古。',
+    salonScript: '「剪到下巴齐平微长一点的法式短发，内部保留轻盈纹理并烫出大弧度慵懒微卷，搭配轻碎法式刘海，整体追求睡不醒的自然蓬松感。」',
+    dailyCare: '湿发抓一点泡沫摩丝自然风干，越随意越有法国电影氛围。',
+    aiPrompt: 'effortless Parisian wavy French bob grazing the jawline with tousled natural waves and wispy soft French fringe',
+    render: { category: 'bob', crown: 0.25, sideWidth: 0.27, lengthFactor: 0.30, bangs: 'curtain', wave: 0.65, volume: 0.82 }
+  },
+  {
+    id: 'f-pixie',
+    gender: 'female',
+    galleryCat: 'short',
+    name: '精灵碎感超短发',
+    subtitle: '精致立体小脸 · 极简干练个性款',
+    tags: ['极致清爽', '放大眉眼', '高级中性风'],
+    bestShapes: ['oval', 'heart', 'diamond'],
+    goodShapes: ['round'],
+    avoidShapes: ['square', 'oblong'],
+    hairTypes: ['fine', 'normal', 'thick'],
+    volumeSuit: ['low', 'medium', 'high'],
+    maintenance: ['easy'],
+    foreheadSuit: ['high', 'normal', 'low'],
+    whyItWorks: '极轻盈的碎层次贴合头骨，把全部视线聚焦在灵动的眉眼和清晰鼻梁上，小脸女生剪完高级感和辨识度直接拉满。',
+    salonScript: '「做带空气碎感的精灵短发，顶部留出蓬松微弧度不要贴头皮，耳周修清爽露出耳廓，前额留一点轻碎斜刘海修饰额角。」',
+    dailyCare: '吹干抓一点点轻盈发泥，2 分钟出门。',
+    aiPrompt: 'chic textured modern pixie cut with airy feathered crown volume, delicate wispy side-swept fringe, and sleek tapered nape',
+    render: { category: 'short-m', crown: 0.22, sideWidth: 0.10, lengthFactor: 0.04, bangs: 'wispy-side', wave: 0.15, volume: 0.65 }
+  },
+  {
     id: 'f-retro-curl',
     gender: 'female',
+    galleryCat: 'curly',
     name: '港风复古法式蛋卷头',
     subtitle: '蓬松显发量 · 长脸与细软塌神器',
     tags: ['横向丰盈', '细软塌救星', '复古氛围'],
@@ -257,8 +341,29 @@ export const HAIRSTYLES = [
     render: { category: 'long', crown: 0.27, sideWidth: 0.34, lengthFactor: 0.78, bangs: 'curtain', wave: 0.95, volume: 0.95 }
   },
   {
+    id: 'f-wool-curls',
+    gender: 'female',
+    galleryCat: 'curly',
+    name: '元气减龄泰迪羊毛卷',
+    subtitle: '发量翻倍神器 · 文艺甜酷氛围感',
+    tags: ['发量王者', '复古俏皮', '超级上镜'],
+    bestShapes: ['oblong', 'oval', 'diamond', 'heart'],
+    goodShapes: ['square'],
+    avoidShapes: ['round'],
+    hairTypes: ['fine', 'normal', 'wavy'],
+    volumeSuit: ['low', 'medium'],
+    maintenance: ['moderate', 'styled'],
+    foreheadSuit: ['high', 'normal'],
+    whyItWorks: '蓬松绵密的小中卷从发根开始立体包裹头型，瞬间实现“头包脸”视觉显小，极适合发量偏少或长脸女生。',
+    salonScript: '「用中号杠具做柔和羊毛卷，发根烫蓬但不炸，搭配同款微卷胎毛碎刘海，整体保留中长发层次避免变成三角形。」',
+    dailyCare: '洗后趁湿抓弹力素，用风罩烘至八成干，蓬松又软萌。',
+    aiPrompt: 'playful Korean soft wool curls (fluffy bouncy spiral curls) medium-long hair with curly wispy bangs and voluminous head-framing silhouette',
+    render: { category: 'long', crown: 0.30, sideWidth: 0.38, lengthFactor: 0.80, bangs: 'm-curly', wave: 1.0, volume: 1.0 }
+  },
+  {
     id: 'f-wolf',
     gender: 'female',
+    galleryCat: 'long',
     name: '甜酷高层次柔狼尾',
     subtitle: '修饰力极强 · 显头小脸小',
     tags: ['强修饰方圆脸', '头包脸', '个性化'],
@@ -278,6 +383,7 @@ export const HAIRSTYLES = [
   {
     id: 'f-hime',
     gender: 'female',
+    galleryCat: 'long',
     name: '柔和改良公主切',
     subtitle: '精准修容下颌 · 动漫感与高级感并存',
     tags: ['精准遮颧骨/下颌', '辨识度高', '显瘦明显'],
@@ -295,8 +401,29 @@ export const HAIRSTYLES = [
     render: { category: 'long', crown: 0.20, sideWidth: 0.22, lengthFactor: 0.88, bangs: 'air', wave: 0.12, volume: 0.72 }
   },
   {
+    id: 'f-blunt-bangs',
+    gender: 'female',
+    galleryCat: 'long',
+    name: '漫画齐刘海黑长直',
+    subtitle: '暗黑甜酷二次元 · 长脸/高额头惊艳款',
+    tags: ['强遮高额头', '清冷漫画感', '辨识度极高'],
+    bestShapes: ['oblong', 'oval', 'heart'],
+    goodShapes: ['diamond'],
+    avoidShapes: ['round', 'square'],
+    hairTypes: ['normal', 'thick'],
+    volumeSuit: ['medium', 'high'],
+    maintenance: ['easy'],
+    foreheadSuit: ['high', 'normal'],
+    whyItWorks: '齐眉但带微呼吸感的漫画刘海直接遮盖宽大额头，凸显明亮眼神，搭配柔顺光泽长直发，清冷神秘感拉满。',
+    salonScript: '「保留长直发，前面修出齐眉漫画刘海（中间略薄、两侧留鬓角弧度自然连接脸颊），整体做柔顺蛋白护理增加垂坠光泽感。」',
+    dailyCare: '重点保持顺滑不毛躁，直板夹轻带刘海微内弯。',
+    aiPrompt: 'sleek glossy straight long hair with crisp eyebrow-grazing manga full bangs and soft cheek-framing side locks, high-fashion editorial look',
+    render: { category: 'long', crown: 0.19, sideWidth: 0.21, lengthFactor: 0.96, bangs: 'blunt', wave: 0.04, volume: 0.7 }
+  },
+  {
     id: 'f-sleek-long',
     gender: 'female',
+    galleryCat: 'long',
     name: '大偏分柔顺弧度长发',
     subtitle: '大女主松弛感 · 鹅蛋/圆脸显气质',
     tags: ['极简大女主', '拉高颅顶', '百搭耐看'],
@@ -313,11 +440,52 @@ export const HAIRSTYLES = [
     aiPrompt: 'elegant deep side-parted sleek glossy long hair with lifted root volume and gentle natural S-curve framing the face, sophisticated effortless look',
     render: { category: 'long', crown: 0.24, sideWidth: 0.22, lengthFactor: 0.96, bangs: 'side-sweep', wave: 0.18, volume: 0.74 }
   },
+  {
+    id: 'f-high-ponytail',
+    gender: 'female',
+    galleryCat: 'updo',
+    name: '高颅顶蓬松高马尾 / 丸子扎发',
+    subtitle: '活力显高显瘦 · 圆脸/鹅蛋脸拉长比例',
+    tags: ['瞬间拉高颅顶', '提拉下颌线', '元气青春'],
+    bestShapes: ['round', 'oval', 'heart', 'square'],
+    goodShapes: ['diamond'],
+    avoidShapes: ['oblong'],
+    hairTypes: ['fine', 'normal', 'thick', 'wavy'],
+    volumeSuit: ['low', 'medium', 'high'],
+    maintenance: ['easy'],
+    foreheadSuit: ['normal', 'low'],
+    whyItWorks: '高耸在头顶后上方的马尾或蓬松丸子自带强力增高颅顶效果，搭配耳侧两缕龙须碎发柔化发际线与颧骨，元气显嫩又精神。',
+    salonScript: '「平时喜欢扎高马尾/丸子头，请帮我重点修出额角胎毛碎发和两侧过颧骨的龙须刘海，这样扎起来后脑勺饱满且完全不显脸大。」',
+    dailyCare: '扎完把头顶发丝轻轻扯松 1 厘米，用卷发棒给龙须碎发带一点外翻微卷。',
+    aiPrompt: 'youthful voluminous high ponytail updo with lifted loose crown texture and delicate wavy face-framing tendrils around temples and cheeks',
+    render: { category: 'updo', crown: 0.27, sideWidth: 0.12, lengthFactor: 0.22, bangs: 'curtain', wave: 0.3, volume: 0.76 }
+  },
+  {
+    id: 'f-half-up',
+    gender: 'female',
+    galleryCat: 'updo',
+    name: '温柔高颅顶半扎公主头',
+    subtitle: '千金氛围感 · 兼顾高颅顶与遮下颌',
+    tags: ['千金温柔感', '遮宽下颌', '约会拍照神款'],
+    bestShapes: ['round', 'square', 'oval', 'heart', 'diamond'],
+    goodShapes: ['oblong'],
+    avoidShapes: [],
+    hairTypes: ['fine', 'normal', 'thick', 'wavy'],
+    volumeSuit: ['low', 'medium', 'high'],
+    maintenance: ['easy'],
+    foreheadSuit: ['high', 'normal', 'low'],
+    whyItWorks: '上半部分半扎垫高颅顶、显精致利落，下半部分自然垂落微卷挡住方下颌或宽肩颈，兼具盘发的优雅与长发的修饰力。',
+    salonScript: '「留中长层次微卷发，请重点把头顶和脸周碎发修柔和，方便我平时做半扎发或鲨鱼夹高颅顶造型。」',
+    dailyCare: '取耳上三分之一头发半扎并拉松发顶，用大肠发圈或蝴蝶结抓夹固定即可。',
+    aiPrompt: 'romantic voluminous half-up half-down long wavy hair with lifted crown, soft curtain bangs, and cascading glossy waves framing the shoulders',
+    render: { category: 'medium', crown: 0.29, sideWidth: 0.24, lengthFactor: 0.78, bangs: 'curtain', wave: 0.55, volume: 0.84, updoTop: true }
+  },
 
-  // ===================== MALE HAIRSTYLES (10) =====================
+  // ===================== MALE HAIRSTYLES (16) =====================
   {
     id: 'm-suigai',
     gender: 'male',
+    galleryCat: 'short',
     name: '微分碎盖',
     subtitle: '男生万金油首选 · 少年感与质感兼备',
     tags: ['遮发际线', '极好打理', '百搭不踩雷'],
@@ -337,6 +505,7 @@ export const HAIRSTYLES = [
   {
     id: 'm-qianci',
     gender: 'male',
+    galleryCat: 'short',
     name: '清爽美式前刺',
     subtitle: '硬朗显脸瘦 · 圆脸/方脸男神款',
     tags: ['拉高颅顶', '清爽干练', '圆脸显瘦'],
@@ -356,6 +525,7 @@ export const HAIRSTYLES = [
   {
     id: 'm-comma',
     gender: 'male',
+    galleryCat: 'medium',
     name: '三七分韩系逗号刘海',
     subtitle: '温柔精致男主感 · 菱形/圆脸利器',
     tags: ['柔化棱角', '修饰太阳穴', '氛围感强'],
@@ -375,6 +545,7 @@ export const HAIRSTYLES = [
   {
     id: 'm-middle',
     gender: 'male',
+    galleryCat: 'medium',
     name: '慵懒中分气垫烫',
     subtitle: '儒雅文艺 · 菱形脸/高颧骨天花板',
     tags: ['修饰宽颧骨', '细软塌救星', '日韩氛围'],
@@ -394,6 +565,7 @@ export const HAIRSTYLES = [
   {
     id: 'm-slick',
     gender: 'male',
+    galleryCat: 'short',
     name: '复古绅士侧背油头',
     subtitle: '商务精英气场 · 成熟稳重首选',
     tags: ['职场商务', '提升气场', '显立体五官'],
@@ -411,8 +583,29 @@ export const HAIRSTYLES = [
     render: { category: 'short-m', crown: 0.27, sideWidth: 0.06, lengthFactor: -0.02, bangs: 'm-slick', wave: 0.18, volume: 0.76 }
   },
   {
+    id: 'm-undercut',
+    gender: 'male',
+    galleryCat: 'short',
+    name: '欧美立体渐变 Undercut',
+    subtitle: '线条利落高级 · 硬朗精英潮男风',
+    tags: ['两鬓极致利落', '拉高头型', '立体轮廓'],
+    bestShapes: ['oval', 'square', 'round'],
+    goodShapes: ['heart'],
+    avoidShapes: ['oblong', 'diamond'],
+    hairTypes: ['normal', 'thick'],
+    volumeSuit: ['medium', 'high'],
+    maintenance: ['moderate'],
+    foreheadSuit: ['normal', 'low'],
+    whyItWorks: '两侧干净高渐层收紧太阳穴宽度，顶部留长并向后斜上方吹出饱满蓬松廓形，显著增强立体度与阳刚气场。',
+    salonScript: '「两侧做高渐层 Undercut 推干净，顶部留 7-9 厘米打轻层次，整体向斜后方蓬松定型，保留发束纹理不要抹得太油亮。」',
+    dailyCare: '吹风机配合排骨梳往后上方吹高，涂哑光发泥抓出线条。',
+    aiPrompt: 'sharp modern Western men disconnected undercut with crisp high skin-fade sides and voluminous textured swept-back top',
+    render: { category: 'short-m', crown: 0.30, sideWidth: 0.04, lengthFactor: -0.04, bangs: 'm-slick', wave: 0.12, volume: 0.78 }
+  },
+  {
     id: 'm-ivy',
     gender: 'male',
+    galleryCat: 'short',
     name: '常春藤精英短发',
     subtitle: '极简干净耐看 · 全年龄段通杀',
     tags: ['极简免打理', '职场/学生皆宜', '显五官深邃'],
@@ -430,8 +623,49 @@ export const HAIRSTYLES = [
     render: { category: 'short-m', crown: 0.17, sideWidth: 0.06, lengthFactor: -0.04, bangs: 'm-ivy', wave: 0.08, volume: 0.56 }
   },
   {
+    id: 'm-french-crop',
+    gender: 'male',
+    galleryCat: 'short',
+    name: '欧式极简短碎盖 French Crop',
+    subtitle: '利落遮发际线 · 运动型男超好打理',
+    tags: ['极简潮酷', '遮额角', '零打理'],
+    bestShapes: ['oblong', 'oval', 'square', 'heart'],
+    goodShapes: ['round', 'diamond'],
+    avoidShapes: [],
+    hairTypes: ['fine', 'normal', 'thick'],
+    volumeSuit: ['low', 'medium', 'high'],
+    maintenance: ['easy'],
+    foreheadSuit: ['high', 'normal'],
+    whyItWorks: '两侧干净渐变配合极短齐碎前帘，比传统碎盖更利落阳刚，能自然遮盖 M 型发际线又完全不闷热。',
+    salonScript: '「做短版 French Crop，两侧中渐层推清爽，顶部留 3-4 厘米打碎出粗纹理，前额短齐碎刘海落在额头中上部，干练不厚重。」',
+    dailyCare: '洗完往前吹干，涂一点哑光发泥抓出颗粒感。',
+    aiPrompt: 'modern sharp men short French crop with clean mid-fade sides, textured matte crown, and crisp short choppy blunt fringe on forehead',
+    render: { category: 'short-m', crown: 0.16, sideWidth: 0.05, lengthFactor: -0.03, bangs: 'blunt', wave: 0.1, volume: 0.58 }
+  },
+  {
+    id: 'm-korean-two-block',
+    gender: 'male',
+    galleryCat: 'medium',
+    name: '韩系清爽 Two-Block 柔顺短发',
+    subtitle: '干净校草暖男感 · 粗硬炸毛救星',
+    tags: ['压服两侧炸毛', '干净减龄', '暖男气质'],
+    bestShapes: ['oblong', 'heart', 'oval', 'diamond'],
+    goodShapes: ['square', 'round'],
+    avoidShapes: [],
+    hairTypes: ['normal', 'thick'],
+    volumeSuit: ['medium', 'high'],
+    maintenance: ['easy'],
+    foreheadSuit: ['high', 'normal'],
+    whyItWorks: '内侧修短收服炸毛两鬓，外层柔和自然盖下形成干净流畅的头型轮廓，极显年轻与温柔亲和力。',
+    salonScript: '「做韩系 Two-Block，耳周内层推薄压服但不要露青皮，外层头发自然垂落衔接，前面剪柔顺轻碎齐眉刘海，头顶保留弧度。」',
+    dailyCare: '顺着往下吹干即可，两侧容易炸的男生可以加个服帖烫。',
+    aiPrompt: 'clean youthful Korean men Two-Block haircut with neatly tapered hidden under-sides and soft airy layered top with light brow-skimming fringe',
+    render: { category: 'short-m', crown: 0.21, sideWidth: 0.15, lengthFactor: 0.06, bangs: 'air', wave: 0.12, volume: 0.7 }
+  },
+  {
     id: 'm-textured',
     gender: 'male',
+    galleryCat: 'short',
     name: '日系自然纹理短发',
     subtitle: '清爽松弛少年感 · 细软/粗硬都合适',
     tags: ['自然松弛', '遮宽额头', '百搭日常'],
@@ -451,6 +685,7 @@ export const HAIRSTYLES = [
   {
     id: 'm-wolf',
     gender: 'male',
+    galleryCat: 'long',
     name: '日系轻狼尾层次发',
     subtitle: '潮感艺术氛围 · 长脸与高颧骨绝配',
     tags: ['修饰头型', '显发量', '时尚辨识度'],
@@ -468,8 +703,29 @@ export const HAIRSTYLES = [
     render: { category: 'medium-m', crown: 0.25, sideWidth: 0.20, lengthFactor: 0.24, bangs: 'm-split', wave: 0.38, volume: 0.8 }
   },
   {
+    id: 'm-mullet',
+    gender: 'male',
+    galleryCat: 'updo',
+    name: '摩登美式鲻鱼头 Mullet',
+    subtitle: '街头先锋潮感 · 立体骨相出片款',
+    tags: ['高辨识度', '潮流个性', '拉长颈线'],
+    bestShapes: ['oval', 'square', 'diamond', 'heart'],
+    goodShapes: ['round'],
+    avoidShapes: ['oblong'],
+    hairTypes: ['normal', 'thick', 'wavy'],
+    volumeSuit: ['medium', 'high'],
+    maintenance: ['moderate', 'styled'],
+    foreheadSuit: ['high', 'normal', 'low'],
+    whyItWorks: '耳上俐落渐层收窄太阳穴，搭配顶部蓬松碎卷与后颈留长羽毛尾，极具时尚张力与欧美/韩潮舞台感。',
+    salonScript: '「耳周做干净渐层收短，保留顶部蓬松纹理和前额碎刘海，后颈留长 6-8 厘米打薄出流动感，整体不要太厚重。」',
+    dailyCare: '吹出顶部蓬松度，后尾抹少许发蜡抓出层次线条。',
+    aiPrompt: 'trendy modern burst-fade men mullet with textured messy crown, choppy fringe, clean tapered temples, and feathered flowing nape',
+    render: { category: 'medium-m', crown: 0.26, sideWidth: 0.14, lengthFactor: 0.32, bangs: 'm-split', wave: 0.48, volume: 0.8 }
+  },
+  {
     id: 'm-curls',
     gender: 'male',
+    galleryCat: 'curly',
     name: '复古摩根微卷纹理烫',
     subtitle: '发量倍增 · 细软塌与长脸神器',
     tags: ['显发量翻倍', '柔和轮廓', '高级慵懒'],
@@ -487,8 +743,49 @@ export const HAIRSTYLES = [
     render: { category: 'short-m', crown: 0.29, sideWidth: 0.16, lengthFactor: 0.08, bangs: 'm-curly', wave: 0.85, volume: 0.88 }
   },
   {
+    id: 'm-long-wavy',
+    gender: 'male',
+    galleryCat: 'long',
+    name: '日系艺术家齐肩微卷长发',
+    subtitle: '痞帅慵懒氛围 · 宽颧骨与方脸柔化款',
+    tags: ['艺术感拉满', '修饰棱角', '独特魅力'],
+    bestShapes: ['oval', 'square', 'diamond', 'heart'],
+    goodShapes: ['oblong'],
+    avoidShapes: ['round'],
+    hairTypes: ['normal', 'thick', 'wavy'],
+    volumeSuit: ['medium', 'high'],
+    maintenance: ['moderate', 'styled'],
+    foreheadSuit: ['high', 'normal'],
+    whyItWorks: '自然中分或四六分的齐下巴到齐肩微卷长发，自带复古电影男主氛围，既能柔和方下颌与高颧骨，又能随时扎成半扎发。',
+    salonScript: '「留长到下颌下方到颈部，打柔和中层次避免闷重，做极松弛的法式微卷或自然纹理，前面做中分/四六分微露额头。」',
+    dailyCare: '用半干抓一点轻油或海盐喷雾，保持慵懒湿发感极出片。',
+    aiPrompt: 'artistic Japanese-French men chin-to-shoulder length loose wavy hair with relaxed center-side parting and effortless tousled movement',
+    render: { category: 'medium', crown: 0.22, sideWidth: 0.24, lengthFactor: 0.44, bangs: 'curtain', wave: 0.62, volume: 0.82 }
+  },
+  {
+    id: 'm-manbun',
+    gender: 'male',
+    galleryCat: 'updo',
+    name: '艺术感武士半扎丸子头',
+    subtitle: '雅痞高辨识度 · 立体五官吸睛款',
+    tags: ['拉高颅顶', '成熟雅痞', '清爽不遮眼'],
+    bestShapes: ['oval', 'square', 'round', 'heart'],
+    goodShapes: ['diamond'],
+    avoidShapes: ['oblong'],
+    hairTypes: ['normal', 'thick', 'wavy'],
+    volumeSuit: ['medium', 'high'],
+    maintenance: ['easy', 'moderate'],
+    foreheadSuit: ['normal', 'low'],
+    whyItWorks: '顶部留长在后上方利落扎起小丸子，两侧可选清爽渐变或自然碎发，瞬间拉高头型比例，硬朗又有艺术气息。',
+    salonScript: '「保留顶部 15 厘米以上长度方便往后扎小丸子，两侧可做干净渐层 Undercut 或保留自然长度做半扎，额角留一点自然碎发更柔和。」',
+    dailyCare: '手指直接向后抓拢扎起即可，随性又利落。',
+    aiPrompt: 'stylish masculine men samurai top-knot / half-up man bun with neat tapered sides and relaxed natural texture pulled back neatly',
+    render: { category: 'updo', crown: 0.24, sideWidth: 0.08, lengthFactor: 0.04, bangs: 'm-slick', wave: 0.15, volume: 0.68 }
+  },
+  {
     id: 'm-buzz',
     gender: 'male',
+    galleryCat: 'short',
     name: '高质感渐变美式寸头',
     subtitle: '硬核利落 · 立体五官与方/鹅蛋脸专属',
     tags: ['零打理', '硬朗阳刚', '清爽极致'],
