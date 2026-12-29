@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>发艺私教 · 测脸型与发型顾问</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <div>
+          <h1 class="brand-title">发艺私教</h1>
+          <p class="brand-sub">脸型比例诊断 · 发型推荐与试戴</p>
+        </div>
+      </div>
+
+      <div class="gender-switch" role="group" aria-label="性别选择">
+        <button type="button" class="gender-btn active" data-gender="female">女生发型</button>
+        <button type="button" class="gender-btn" data-gender="male">男生发型</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mode-nav" aria-label="功能切换">
+    <div class="mode-nav-inner">
+      <button type="button" class="mode-tab active" data-mode="photo">
+        <span class="tab-icon">📷</span> 拍照 / 传图测脸型
+      </button>
+      <button type="button" class="mode-tab" data-mode="quiz">
+        <span class="tab-icon">📝</span> 30秒无图自测
+      </button>
+      <button type="button" class="mode-tab" data-mode="ai">
+        <span class="tab-icon">✨</span> AI 真人换发型
+      </button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- ==================== PERSONAL PROFILE BAR ==================== -->
+    <section class="profile-strip card" aria-label="个人发质档案">
+      <div class="profile-strip-header">
+        <span class="strip-title">你的发质与习惯（实时影响推荐排序）</span>
+        <button type="button" id="toggleProfileBtn" class="text-btn">收起</button>
+      </div>
+      <div id="profileFields" class="profile-grid">
+        <div class="profile-group">
+          <label>发质</label>
+          <div class="chip-row" data-profile="hairType">
+            <button type="button" class="chip" data-value="fine">细软易塌</button>
+            <button type="button" class="chip active" data-value="normal">普通中性</button>
+            <button type="button" class="chip" data-value="thick">粗硬蓬松</button>
+            <button type="button" class="chip" data-value="wavy">自然卷</button>
+          </div>
+        </div>
+        <div class="profile-group">
+          <label>发量</label>
+          <div class="chip-row" data-profile="volume">
+            <button type="button" class="chip" data-value="low">偏少</button>
+            <button type="button" class="chip active" data-value="medium">适中</button>
+            <button type="button" class="chip" data-value="high">偏多</button>
+          </div>
+        </div>
+        <div class="profile-group">
+          <label>日常打理</label>
+          <div class="chip-row" data-profile="maintenance">
+            <button type="button" class="chip active" data-value="easy">懒人免打理</button>
+            <button type="button" class="chip" data-value="moderate">简单吹整</button>
+            <button type="button" class="chip" data-value="styled">爱造型烫染</button>
+          </div>
+        </div>
+        <div class="profile-group">
+          <label>额头/发际线</label>
+          <div class="chip-row" data-profile="forehead">
+            <button type="button" class="chip active" data-value="auto">自动识别</button>
+            <button type="button" class="chip" data-value="high">偏高/宽</button>
+            <button type="button" class="chip" data-value="normal">适中</button>
+            <button type="button" class="chip" data-value="low">偏窄/低</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODE 1: PHOTO ANALYSIS & VIRTUAL TRY-ON ==================== -->
+    <section id="panel-photo" class="mode-panel active">
+      <div class="studio-layout">
+        <!-- Left Column: Photo Upload / Camera / Interactive Canvas -->
+        <div class="studio-left">
+          <div class="card canvas-card">
+            <!-- Upload Empty State -->
+            <div id="uploadZone" class="upload-zone">
+              <div class="upload-illustration">
+                <div class="face-ring">
+                  <span>👤</span>
+                </div>
+              </div>
+              <h2>上传正面照，测出最适合你的发型</h2>
+              <p class="upload-hint">光线均匀、正脸露出额头与下颌轮廓时识别最准。照片仅在当前设备本地计算，绝不上传服务器。</p>
+
+              <div class="upload-actions">
+                <label class="btn btn-primary" for="photoInput">
+                  <span>🖼</span> 从相册选择照片
+                </label>
+                <input type="file" id="photoInput" accept="image/*" hidden />
+                <button type="button" id="openCameraBtn" class="btn btn-secondary">
+                  <span>📸</span> 打开摄像头拍照
+                </button>
+              </div>
+
+              <div class="privacy-pill">🔒 纯本地隐私测量 · 无需登录 · 免费使用</div>
+            </div>
+
+            <!-- Live Camera View -->
+            <div id="cameraView" class="camera-view hidden">
+              <div class="camera-stage">
+                <video id="cameraVideo" autoplay playsinline muted></video>
+                <div class="camera-guide" aria-hidden="true">
+                  <div class="guide-oval"></div>
+                  <span>请将脸部对准椭圆框内，正视镜头</span>
+                </div>
+              </div>
+              <div class="camera-controls">
+                <button type="button" id="cancelCameraBtn" class="btn btn-ghost">取消</button>
+                <button type="button" id="capturePhotoBtn" class="btn btn-primary">📸 立即拍照</button>
+              </div>
+            </div>
+
+            <!-- Active Canvas Workspace -->
+            <div id="canvasStageWrap" class="canvas-stage-wrap hidden">
+              <div class="canvas-toolbar">
+                <button type="button" id="toggleBlueprintBtn" class="tool-pill active">📐 比例线</button>
+                <button type="button" id="toggleCalibrateBtn" class="tool-pill">🎯 微调点位</button>
+                <button type="button" id="compareHoldBtn" class="tool-pill">👁 按住看原图</button>
+                <button type="button" id="changePhotoBtn" class="tool-pill">🔄 换照片</button>
+              </div>
+
+              <div class="canvas-frame">
+                <canvas id="studioCanvas"></canvas>
+                <div id="analyzingOverlay" class="analyzing-overlay hidden">
+                  <div class="spinner"></div>
+                  <p>正在本地测量三庭五眼与脸型轮廓…</p>
+                </div>
+                <div id="calibrateBanner" class="calibrate-banner hidden">
+                  拖动照片上的白色圆点对齐发际线、颧骨与下颌，松手后自动重算脸型
+                </div>
+              </div>
+
+              <!-- Virtual Try-On Controls -->
+              <div id="tryonPanel" class="tryon-panel">
+                <div class="tryon-header">
+                  <div>
+                    <span class="tryon-label">试戴预览</span>
+                    <strong id="activeTryonName">点击右侧任意发型「试戴预览」</strong>
+                  </div>
+                  <button type="button" id="clearTryonBtn" class="text-btn hidden">清除试戴</button>
+                </div>
+
+                <div id="tryonControlsBody" class="tryon-controls hidden">
+                  <div class="color-picker-row">
+                    <span class="mini-label">发色</span>
+                    <div id="colorSwatches" class="swatch-list"></div>
+                    <span id="activeColorNote" class="color-note"></span>
+                  </div>
+
+                  <div class="sliders-grid">
+                    <label class="slider-item">
+                      <span>大小</span>
+                      <input type="range" id="adjScale" min="0.72" max="1.35" step="0.02" value="1" />
+                    </label>
+                    <label class="slider-item">
+                      <span>上下</span>
+                      <input type="range" id="adjY" min="-0.45" max="0.45" step="0.02" value="0" />
+                    </label>
+                    <label class="slider-item">
+                      <span>左右</span>
+                      <input type="range" id="adjX" min="-0.35" max="0.35" step="0.02" value="0" />
+                    </label>
+                    <label class="slider-item">
+                      <span>透明度</span>
+                      <input type="range" id="adjOpacity" min="0.45" max="1" step="0.02" value="0.86" />
+                    </label>
+                  </div>
+                  <div class="tryon-footer-actions">
+                    <button type="button" id="resetAdjustBtn" class="text-btn">重置位置</button>
+                    <button type="button" id="jumpToAiFromTryonBtn" class="btn btn-sm btn-accent">✨ 用 AI 生成这款真人效果图</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="detectNotice" class="notice-banner hidden" role="status"></div>
+        </div>
+
+        <!-- Right Column: Diagnosis Summary & Recommendations -->
+        <div class="studio-right">
+          <div id="diagnosisCard" class="card diagnosis-card">
+            <div class="diagnosis-header">
+              <div>
+                <span class="eyebrow">脸型诊断结果</span>
+                <div class="shape-title-row">
+                  <h2 id="diagShapeName">待上传照片或选择脸型</h2>
+                  <span id="diagConfidence" class="confidence-badge hidden"></span>
+                </div>
+                <p id="diagShapeBadge" class="shape-badge-text">上传一张正面照自动测量，或直接点下方脸型查看专属发型方案</p>
+              </div>
+              <button type="button" id="exportReportBtn" class="btn btn-sm btn-secondary hidden">📥 保存诊断书</button>
+            </div>
+
+            <!-- Manual quick face-shape pills -->
+            <div class="shape-switcher" id="shapeSwitcher" aria-label="快速切换脸型"></div>
+
+            <!-- Metrics & Facial Thirds -->
+            <div id="metricsSection" class="metrics-section hidden">
+              <div class="thirds-box">
+                <div class="thirds-header">
+                  <span>三庭比例（标准约 33% : 33% : 33%）</span>
+                  <span id="thirdsSummary" class="thirds-note"></span>
+                </div>
+                <div class="thirds-bar">
+                  <div id="barUpper" class="third-seg upper" style="width: 33%">上庭 33%</div>
+                  <div id="barMiddle" class="third-seg middle" style="width: 34%">中庭 34%</div>
+                  <div id="barLower" class="third-seg lower" style="width: 33%">下庭 33%</div>
+                </div>
+              </div>
+
+              <div class="metric-cards">
+                <div class="metric-pill">
+                  <span class="m-label">脸长宽比</span>
+                  <strong id="mRatio">-</strong>
+                  <small id="mRatioNote">-</small>
+                </div>
+                <div class="metric-pill">
+                  <span class="m-label">额头/颧骨</span>
+                  <strong id="mForehead">-</strong>
+                  <small id="mForeheadNote">-</small>
+                </div>
+                <div class="metric-pill">
+                  <span class="m-label">下颌/颧骨</span>
+                  <strong id="mJaw">-</strong>
+                  <small id="mJawNote">-</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="strategy-box">
+              <h3>核心扬长避短策略</h3>
+              <p id="diagStrategy"></p>
+              <ul id="diagDoList" class="do-list"></ul>
+            </div>
+          </div>
+
+          <!-- Recommendations Header -->
+          <div class="rec-header">
+            <div>
+              <h2>为你定制的发型推荐</h2>
+              <p class="rec-sub">已结合脸型、发质、发量与日常打理习惯智能排序</p>
+            </div>
+            <div class="rec-filters">
+              <button type="button" class="filter-pill active" data-filter="all">全部</button>
+              <button type="button" class="filter-pill" data-filter="top">高契合 88%+</button>
+              <button type="button" class="filter-pill" data-filter="easy">懒人好打理</button>
+            </div>
+          </div>
+
+          <div id="recommendationsList" class="rec-list"></div>
+
+          <!-- Avoid Hairstyles Box -->
+          <div class="card avoid-card">
+            <h3>⚠️ 你的脸型尽量避开这些踩雷发型</h3>
+            <div id="avoidList" class="avoid-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODE 2: 30-SECOND NO-PHOTO QUIZ ==================== -->
+    <section id="panel-quiz" class="mode-panel">
+      <div class="card quiz-card">
+        <div class="quiz-header">
+          <span class="eyebrow">不想传照片？</span>
+          <h2>30 秒快速脸型自测</h2>
+          <p>对着镜子把刘海拨开，回答下面 4 个直观问题，立即锁定你的脸型和专属发型清单。</p>
+        </div>
+
+        <form id="quizForm" class="quiz-form">
+          <div class="quiz-q">
+            <label>1. 脸部最宽的部位在哪里？</label>
+            <div class="quiz-options">
+              <label class="radio-card">
+                <input type="radio" name="qWidest" value="forehead" />
+                <span>额头和太阳穴最宽，越往下越收窄</span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="qWidest" value="cheek" checked />
+                <span>颧骨（眼下两颊）最宽</span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="qWidest" value="equal" />
+                <span>额头、颧骨、下颌宽度差不多齐平</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="quiz-q">
+            <label>2. 脸的整体长宽比例看起来如何？</label>
+            <div class="quiz-options">
+              <label class="radio-card">
+                <input type="radio" name="qLength" value="short" />
+                <span>偏短圆，脸长和脸宽差不多</span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="qLength" value="medium" checked />
+                <span>适中匀称，脸略长于宽</span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="qLength" value="long" />
+                <span>明显偏修长，纵向线条长</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="quiz-q">
+            <label>3. 下颌角与下巴线条属于哪种？</label>
+            <div class="quiz-options">
+              <label class="radio-card">
+                <input type="radio" name="qJaw" value="soft" checked />
+                <span>圆润柔和，没有明显拐角</span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="qJaw" value="angular" />
+                <span>下颌转折清晰有力、偏方正</span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="qJaw" value="pointed" />
+                <span>下巴偏小巧尖细</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="quiz-q">
+            <label>4. 太阳穴和额头视觉感如何？</label>
+            <div class="quiz-options">
+              <label class="radio-card">
+                <input type="radio" name="qTemple" value="balanced" checked />
+                <span>平滑自然，与颧骨过渡顺畅</span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="qTemple" value="narrow" />
+                <span>额头/太阳穴偏窄，显得颧骨突出</span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="qTemple" value="wide" />
+                <span>额头偏高偏宽，发际线较靠后</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="quiz-actions">
+            <button type="submit" class="btn btn-primary btn-lg">生成我的专属脸型与发型方案 →</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== MODE 3: OPTIONAL AI PHOTOREALISTIC TRY-ON ==================== -->
+    <section id="panel-ai" class="mode-panel">
+      <div class="ai-layout">
+        <div class="card ai-config-card">
+          <div class="ai-head">
+            <span class="eyebrow">可选进阶能力</span>
+            <h2>✨ AI 真人换发型效果图</h2>
+            <p class="ai-desc">
+              基础脸型测量、发型推荐和试戴预览完全免费免配置。如果你希望生成<strong>保留本人真实五官的 AI 真人换发型高清图</strong>，只需在下方填入你自己的 Gemini API Key 即可解锁。
+            </p>
+          </div>
+
+          <div class="api-key-box">
+            <div class="api-key-label-row">
+              <label for="geminiApiKeyInput">Gemini API Key（仅存在你的浏览器本地）</label>
+              <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="ext-link">获取 API Key ↗</a>
+            </div>
+            <div class="api-key-input-row">
+              <input type="password" id="geminiApiKeyInput" placeholder="粘贴你的 AIza... Key" autocomplete="off" />
+              <button type="button" id="toggleKeyVisibilityBtn" class="btn btn-sm btn-ghost">显示</button>
+              <button type="button" id="clearKeyBtn" class="btn btn-sm btn-ghost">清除</button>
+            </div>
+            <small class="key-note">🔒 Key 仅保存于当前设备的本地浏览器，不会存储在任何后台数据库，可随时点击清除。</small>
+          </div>
+
+          <div class="ai-form-group">
+            <label>1. 你的照片</label>
+            <div class="ai-photo-status" id="aiPhotoStatus">
+              <img id="aiSourceThumb" class="ai-thumb hidden" alt="已上传的原图预览" />
+              <div class="ai-photo-meta">
+                <strong id="aiPhotoStatusText">尚未选择照片</strong>
+                <small>与「测脸型」页共用照片，也可在此直接更换</small>
+              </div>
+              <label class="btn btn-sm btn-secondary" for="aiPhotoInput">选择照片</label>
+              <input type="file" id="aiPhotoInput" accept="image/*" hidden />
+            </div>
+          </div>
+
+          <div class="ai-form-group">
+            <label for="aiStyleSelect">2. 选择想试的发型</label>
+            <select id="aiStyleSelect" class="form-select"></select>
+          </div>
+
+          <div class="ai-form-group">
+            <label for="aiColorSelect">3. 选择发色</label>
+            <select id="aiColorSelect" class="form-select"></select>
+          </div>
+
+          <div class="ai-form-group">
+            <label for="aiCustomNotes">4. 补充想法（选填）</label>
+            <textarea id="aiCustomNotes" class="form-textarea" rows="2" placeholder="例如：刘海再轻薄一点、发尾微外翻、想要更日常自然的风格…"></textarea>
+          </div>
+
+          <button type="button" id="generateAiBtn" class="btn btn-primary btn-lg full-width">
+            ✨ 生成 AI 真人换发型效果图
+          </button>
+
+          <div id="aiErrorBox" class="error-banner hidden" role="alert"></div>
+        </div>
+
+        <div class="card ai-result-card">
+          <div class="ai-result-header">
+            <h3>效果图对比区</h3>
+            <button type="button" id="downloadAiBtn" class="btn btn-sm btn-secondary hidden">📥 下载高清效果图</button>
+          </div>
+
+          <div id="aiEmptyResult" class="ai-empty-result">
+            <div class="empty-sparkle">✦</div>
+            <p>选择照片与心仪发型后，点击左侧按钮即可生成高度保留你真实五官的换发型对比图。</p>
+          </div>
+
+          <div id="aiLoadingResult" class="ai-loading-result hidden">
+            <div class="spinner"></div>
+            <p>正在为你精修发型发丝与光影，通常需要 8–18 秒…</p>
+          </div>
+
+          <div id="aiCompareWrap" class="ai-compare-wrap hidden">
+            <div class="compare-stage" id="compareStage">
+              <img id="aiBeforeImg" class="compare-img" alt="原图" />
+              <div class="compare-after-mask" id="compareAfterMask">
+                <img id="aiAfterImg" class="compare-img" alt="AI 换发型效果图" />
+              </div>
+              <div class="compare-divider" id="compareDivider">
+                <span class="compare-handle">⇆</span>
+              </div>
+              <span class="compare-tag left">原图</span>
+              <span class="compare-tag right">AI 新发型</span>
+            </div>
+            <input type="range" id="compareSlider" class="compare-range" min="0" max="100" value="55" aria-label="原图与新发型滑动对比" />
+            <div id="aiCommentaryBox" class="ai-commentary hidden"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
